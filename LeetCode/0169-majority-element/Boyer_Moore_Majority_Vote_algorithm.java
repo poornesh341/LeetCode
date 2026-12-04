@@ -1,4 +1,4 @@
-class Solution {
+class Boyer_Moore_Majority_Vote_algorithm{
     public int majorityElement(int[] nums) {
         int candidate = 0;
         int count = 0;
