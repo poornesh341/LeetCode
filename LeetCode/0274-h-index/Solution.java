@@ -1,24 +1,17 @@
 class Solution {
     public int hIndex(int[] citations) {
-        Arrays.sort(citations);
         int n = citations.length;
-        int left = 0;
-        int right = n - 1;
-        while(left < right){
-            int temp = citations[left];
-            citations[left] = citations[right];
-            citations[right] = temp;
-
-            left ++;
-            right --;
+        int[] count = new int[n+1];
+        for(int i = 0;i < n;i++){
+            count[Math.min(citations[i], n)]++;
         }
-        int i = 0;
-        while(i < n){
-            if(citations[i] < i+1){
-                break;
+        int papers = 0;
+        for(int i = n;i >= 0;i--){
+            papers += count[i];
+            if(papers >= i){
+                return i;
             }
-            i++;
         }
-        return i;
+        return 0;
     }
 }
