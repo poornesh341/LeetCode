@@ -1,11 +1,16 @@
 class Solution {
     public int singleNumber(int[] nums) {
-        // sorting gives answer but O(nlogn)
-        // xor - optimal approach
-        int ans = 0;
+        HashMap<Integer, Integer> map = new HashMap<>();
+
         for(int num : nums){
-            ans = ans ^ num;
+            map.put(num, map.getOrDefault(num, 0) + 1);
         }
-        return ans;
+
+        for(int num : nums){
+            if(map.get(num) == 1){
+                return num;
+            }
+        }
+        return -1;
     }
 }
