@@ -1,25 +1,15 @@
 class Solution {
     public int lengthOfLastWord(String s) {
-        String ans = " ";
-        int n = s.length() - 1;
-        int i = n;
-        while(i >= 0){
-            char ch = s.charAt(i);
-            if(ch != ' '){
-                break;
-            }
+        // somewhat optimized
+        int i = s.length() - 1;
+        while(i >= 0 && s.charAt(i) == ' '){
             i--;
         }
-        n = i;
-        for(int j = n; j>= 0 ;j--){
-            char ch = s.charAt(j);
-            if(ch == ' '){
-                break;
-            }
-            else{
-                ans = ans + ch;
-            }
+        int count = 0;// ans variable increases the space as strings are immutable
+        while(i >= 0 && s.charAt(i) != ' '){
+            count++;
+            i--;
         }
-        return ans.length() - 1;
+        return count;
     }
 }
